@@ -200,6 +200,7 @@ export class LocalStateService {
     state.tripAssignments = state.tripAssignments.filter(assignment => assignment.tripId !== id);
     state.tripAssignments.push(...assignedClients);
 
+    this.state.set(state);
     this.saveState(state);
 
     return of(undefined);
@@ -222,6 +223,7 @@ export class LocalStateService {
     });
     state.tripAssignments = [...state.tripAssignments];
 
+    this.state.set(state);
     this.saveState(state);
 
     return of(undefined);
