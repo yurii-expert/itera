@@ -79,8 +79,11 @@ export class LocalStateService {
     }
 
     state.clients.splice(state.clients.indexOf(client), 1, {
-      ...client,
-      ...request,
+      usertype: 'client',
+      username: client.username,
+      name: request.name || client.name,
+      country: request.country || client.country,
+      password: request.password || client.password,
     });
 
     state.clients = [...state.clients];
