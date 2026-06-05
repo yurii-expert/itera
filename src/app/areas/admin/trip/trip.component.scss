@@ -1,0 +1,33 @@
+.trip {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  align-items: start;
+  gap: 2rem;
+  min-height: 25rem;
+}
+
+.loading {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(black, 0.15);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.settings,
+.clients {
+  .form {
+    display: grid;
+    gap: 1rem;
+    padding: 1rem 0;
+  }
+
+  mat-card-footer {
+    display: flex;
+    justify-content: flex-end;
+    padding: 1rem;
+  }
+}

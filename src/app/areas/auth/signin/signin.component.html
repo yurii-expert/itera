@@ -1,0 +1,39 @@
+<div class="signin">
+  <h2 class="title">Sign in</h2>
+
+  <form class="form" [formRoot]="form" (submit)="submit($event)">
+    <mat-form-field>
+      <mat-label>Username</mat-label>
+      <input type="text" matInput [formField]="form.username" />
+
+      @if (form.username().invalid() && form.username().touched()) {
+        <mat-error>
+          @for (error of form.username().errors(); track error.kind) {
+            {{ error.message }}
+          }
+        </mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Password</mat-label>
+      <input type="password" matInput [formField]="form.password" />
+
+      @if (form.password().invalid() && form.password().touched()) {
+        <mat-error>
+          @for (error of form.password().errors(); track error.kind) {
+            {{ error.message }}
+          }
+        </mat-error>
+      }
+    </mat-form-field>
+
+    <mat-checkbox [formField]="form.remember">Remember me</mat-checkbox>
+
+    <button type="submit" matButton="outlined" [showProgress]="form().submitting()">
+      Sign in
+
+      <mat-progress-spinner progressIndicator mode="indeterminate" diameter="20" aria-label="Loading" tabindex="" />
+    </button>
+  </form>
+</div>

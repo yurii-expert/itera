@@ -1,0 +1,19 @@
+<div class="shell">
+  <app-header />
+
+  <mat-nav-list class="nav">
+    <a
+      #tripsLink="routerLinkActive"
+      routerLink="/client/trips"
+      routerLinkActive="active"
+      [activated]="tripsLink.isActive"
+      mat-list-item
+    >
+      Trips
+    </a>
+  </mat-nav-list>
+
+  <div class="content">
+    <router-outlet />
+  </div>
+</div>

@@ -1,0 +1,76 @@
+<div class="client">
+  @if (isLoading()) {
+    <div class="loading">
+      <mat-spinner />
+    </div>
+  }
+
+  <mat-card class="settings" appearance="outlined">
+    <mat-card-header>
+      <mat-card-title>Settings</mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formRoot]="form" class="form" (submit)="submit($event)">
+        <mat-form-field>
+          <mat-label>Username</mat-label>
+          <input type="text" matInput [formField]="form.username" />
+
+          @if (form.username().invalid() && form.username().touched()) {
+            <mat-error>
+              @for (error of form.username().errors(); track error.kind) {
+                {{ error.message }}
+              }
+            </mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Password</mat-label>
+          <input type="password" matInput [formField]="form.password" />
+
+          @if (form.password().invalid() && form.password().touched()) {
+            <mat-error>
+              @for (error of form.password().errors(); track error.kind) {
+                {{ error.message }}
+              }
+            </mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Name</mat-label>
+          <input type="text" matInput [formField]="form.name" />
+
+          @if (form.name().invalid() && form.name().touched()) {
+            <mat-error>
+              @for (error of form.name().errors(); track error.kind) {
+                {{ error.message }}
+              }
+            </mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Country</mat-label>
+          <input type="text" matInput [formField]="form.country" />
+
+          @if (form.country().invalid() && form.country().touched()) {
+            <mat-error>
+              @for (error of form.country().errors(); track error.kind) {
+                {{ error.message }}
+              }
+            </mat-error>
+          }
+        </mat-form-field>
+      </form>
+    </mat-card-content>
+
+    <mat-card-footer>
+      <button matButton="outlined" [showProgress]="form().submitting()" (click)="submit($event)">
+        {{ isNew() ? 'Create' : 'Update' }}
+        <mat-progress-spinner progressIndicator mode="indeterminate" diameter="20" aria-label="Loading" tabindex="" />
+      </button>
+    </mat-card-footer>
+  </mat-card>
+</div>

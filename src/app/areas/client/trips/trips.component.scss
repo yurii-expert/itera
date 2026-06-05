@@ -1,0 +1,35 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.title {
+  font-weight: 500;
+  margin: 0;
+}
+
+.list {
+  position: relative;
+  min-height: 15rem;
+  margin-top: 1rem;
+
+  table {
+    --mat-table-background-color: var(--background-color);
+
+    .mat-column-actions {
+      width: 8rem;
+      text-align: right;
+    }
+  }
+}
+
+.loading {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(black, 0.15);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

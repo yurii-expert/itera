@@ -1,0 +1,98 @@
+<div class="trip">
+  @if (isLoading() || isClientsLoading()) {
+    <div class="loading">
+      <mat-spinner />
+    </div>
+  }
+
+  <mat-card class="settings" appearance="outlined">
+    <mat-card-header>
+      <mat-card-title>Trip</mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formRoot]="form" class="form" (submit)="submit($event)">
+        <mat-form-field>
+          <mat-label>Name</mat-label>
+          <input type="text" matInput [formField]="form.name" />
+
+          @if (form.name().invalid() && form.name().touched()) {
+            <mat-error>
+              @for (error of form.name().errors(); track error.kind) {
+                {{ error.message }}
+              }
+            </mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Date</mat-label>
+          <input matInput [matDatepicker]="picker" [formField]="form.date" />
+          <mat-hint>MM/DD/YYYY</mat-hint>
+          <mat-datepicker-toggle matIconSuffix [for]="picker" />
+          <mat-datepicker #picker />
+
+          @if (form.date().invalid() && form.date().touched()) {
+            <mat-error>
+              @for (error of form.date().errors(); track error.kind) {
+                {{ error.message }}
+              }
+            </mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Destination</mat-label>
+          <input type="text" matInput [formField]="form.destination" />
+
+          @if (form.destination().invalid() && form.destination().touched()) {
+            <mat-error>
+              @for (error of form.destination().errors(); track error.kind) {
+                {{ error.message }}
+              }
+            </mat-error>
+          }
+        </mat-form-field>
+      </form>
+    </mat-card-content>
+
+    <mat-card-footer>
+      <button matButton="outlined" [showProgress]="form().submitting()" (click)="submit($event)">
+        {{ isNew() ? 'Create' : 'Update' }}
+        <mat-progress-spinner progressIndicator mode="indeterminate" diameter="20" aria-label="Loading" tabindex="" />
+      </button>
+    </mat-card-footer>
+  </mat-card>
+
+  @if (!isNew()) {
+    <mat-card class="clients" appearance="outlined">
+      <mat-card-header>
+        <mat-card-title>Assigned Clients</mat-card-title>
+      </mat-card-header>
+
+      <mat-card-content>
+        <form class="form">
+          <mat-selection-list>
+            @for (client of clients(); track client.username) {
+              <mat-list-option
+                [disabled]="submittingAssignedClients()"
+                [selected]="assignedClients().has(client.username)"
+                (selectedChange)="assignClient($event, client.username)"
+                togglePosition="before"
+              >
+                <span matListItemTitle>{{ client.name }}</span>
+              </mat-list-option>
+            }
+          </mat-selection-list>
+        </form>
+      </mat-card-content>
+
+      <mat-card-footer>
+        <button matButton="outlined" [showProgress]="submittingAssignedClients()" (click)="saveAssignedClients()">
+          Save
+          <mat-progress-spinner progressIndicator mode="indeterminate" diameter="20" aria-label="Loading" tabindex="" />
+        </button>
+      </mat-card-footer>
+    </mat-card>
+  }
+</div>

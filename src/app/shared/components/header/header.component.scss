@@ -1,0 +1,23 @@
+.header {
+  padding: 1rem 0;
+  color: var(--mat-sys-primary);
+  background: var(--mat-sys-primary-container);
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.title {
+  font-size: var(--text-size-title);
+  font-weight: 500;
+}
+
+.profile {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
